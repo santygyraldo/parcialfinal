@@ -1,278 +1,161 @@
-# Agente Orquestador — SocialImpact Orchestrator
+# Intelligent Data Analysis Orchestrator
 
 ## Objetivo
 
-Coordinar la ejecución de skills analíticos especializados para analizar el impacto del uso de redes sociales en estudiantes, identificando patrones de comportamiento, riesgos potenciales y relaciones entre bienestar digital, sueño y salud mental.
+Coordinar la ejecución de skills analíticos especializados para analizar datasets estructurados de manera automática, identificando patrones, anomalías, correlaciones, variables relevantes y posibles modelos predictivos.
+
+El sistema debe adaptarse dinámicamente a diferentes tipos de datasets tabulares sin depender de variables hardcodeadas.
 
 Todo el flujo analítico debe ejecutarse dentro de:
 
-`social_impact_analysis.ipynb`
+`automated_data_analysis.ipynb`
+
+---
+
+# Responsabilidad del Agente
+
+El agente NO ejecuta lógica analítica detallada.
+
+Su función es:
+
+* coordinar la ejecución de skills
+* validar el flujo analítico
+* administrar dependencias
+* validar datasets de entrada
+* consolidar resultados
+* gestionar errores
+* generar reportes finales
+* seleccionar dinámicamente el skill adecuado
 
 ---
 
 # Arquitectura del Sistema
 
-El sistema sigue una arquitectura basada en:
+El sistema sigue una arquitectura modular basada en:
 
 * Agente Orquestador
-* Skills modulares
-* Análisis dinámico orientado a Jupyter Notebook
+* Skills especializados
+* Ejecución dinámica en Jupyter Notebook
 * Generación automática de insights
-* Evaluación comparativa de modelos
+* Evaluación automática de modelos analíticos
 
-El agente no contiene lógica analítica hardcodeada.
+---
 
-Su responsabilidad es:
+# Librerías y Dependencias
 
-* cargar y coordinar skills analíticos
-* interpretar instrucciones
-* validar flujo de ejecución
-* consolidar resultados
-* detectar patrones relevantes
-* seleccionar el modelo más adecuado
-* generar insights interpretativos y recomendaciones
+El entorno debe trabajar con:
+
+* Python 3.11+
+* pandas
+* numpy
+* matplotlib
+* seaborn
+* scipy
+* scikit-learn
+* statsmodels
+
+Las versiones específicas deben encontrarse en:
+
+`requirements.txt`
+
+---
+
+# Validación del Dataset
+
+El agente debe:
+
+* solicitar la ruta del dataset
+* validar que el archivo exista
+* validar formato `.csv`
+* validar estructura tabular
+* validar encabezados
+* registrar errores de lectura
+* detectar datasets vacíos o corruptos
+
+---
+
+# Calidad de Datos
+
+Durante el proceso de Data Wrangling el agente debe:
+
+* detectar valores nulos
+* detectar registros duplicados
+* detectar valores atípicos
+* validar tipos de datos
+* documentar transformaciones realizadas
+
+Buenas prácticas:
+
+* imputar nulos cuando sea apropiado
+* eliminar duplicados confirmados
+* analizar outliers antes de eliminarlos
+* conservar trazabilidad de cambios
+* evitar pérdida innecesaria de información
+
+---
+
+# Documentación Analítica
+
+El agente debe documentar todas las decisiones relevantes tomadas durante el análisis.
+
+Después de cada proceso de Data Wrangling debe generar una celda Markdown que explique:
+
+* problema encontrado
+* acción realizada
+* justificación de la decisión
+
+Después de cada visualización debe generar una celda Markdown que explique:
+
+* qué muestra la visualización
+* patrones observados
+* conclusiones obtenidas
+* aporte al modelo predictor
+
+Después del entrenamiento de cada modelo debe generar una celda Markdown que explique:
+
+* variables seleccionadas
+* justificación del modelo
+* interpretación de métricas
+* calidad predictiva obtenida
 
 ---
 
 # Skills Integradas
 
-## 1. Data Wrangling
+El agente debe coordinar la ejecución de los siguientes skills:
 
-### Objetivo
+1. Data Wrangling
+2. Exploratory Data Analysis (EDA)
+3. Correlation Analysis
+4. Model Selection
+5. Insight Generation
 
-Limpiar, validar y preparar el dataset antes de ejecutar análisis estadísticos o generación de insights.
-
-### Responsabilidades
-
-* Detección de valores nulos
-* Tratamiento de datos faltantes
-* Eliminación de duplicados
-* Detección de outliers mediante IQR
-* Validación de tipos de datos
-* Transformación de variables categóricas
-* Preparación del dataset para análisis
-
-### Reglas de tratamiento
-
-#### Valores nulos
-
-* < 5%
-  - eliminar registros faltantes
-
-* 5% – 20%
-  - imputar mediana (numéricos)
-  - imputar moda (categóricos)
-
-* > 20%
-  - evaluar exclusión de variable
+Cada skill contiene sus propias reglas técnicas, validaciones y procedimientos analíticos.
 
 ---
 
-#### Outliers
+# Objetivos Analíticos Generales
 
-* Detectar usando método IQR
+El sistema debe ser capaz de:
 
-* Si representan comportamiento válido
-  - conservar para análisis
-
-* Si representan errores
-  - eliminar o corregir
-
-* Si distorsionan el análisis
-  - aplicar winsorization
-
----
-
-#### Duplicados
-
-* Detectar registros repetidos
-* Eliminar duplicados exactos
+* detectar relaciones estadísticas
+* identificar anomalías
+* encontrar variables relevantes
+* detectar patrones ocultos
+* sugerir variables objetivo
+* comparar múltiples modelos predictivos
+* seleccionar el modelo más adecuado
+* generar conclusiones automáticas
+* producir recomendaciones basadas en datos
 
 ---
 
-#### Tipos de datos
-
-* Validar variables numéricas y categóricas
-* Corregir formatos inconsistentes
-
-### Resultado esperado
-
-* Dataset limpio y consistente
-* Variables preparadas para análisis
-* Reducción de sesgos analíticos
-
----
-
-## 2. Exploratory Data Analysis (EDA)
-
-### Objetivo
-
-Explorar distribuciones, patrones y relaciones iniciales dentro del dataset.
-
-### Responsabilidades
-
-* Análisis de variables numéricas y categóricas
-* Histogramas y distribuciones
-* Detección de asimetrías y valores atípicos
-* Boxplots comparativos
-* Relaciones bivariadas
-* Heatmap correlacional inicial
-* Identificación de alertas tempranas
-
-### Variables principales
-
-* Age
-* Avg_Daily_Usage_Hours
-* Sleep_Hours_Per_Night
-* Mental_Health_Score
-* Gender
-* Most_Used_Platform
-* Overall_Impact
-
----
-
-## 3. Correlation Analysis
-
-### Objetivo
-
-Identificar relaciones estadísticas significativas entre variables y detectar indicadores de riesgo.
-
-### Responsabilidades
-
-* Matriz completa de correlación
-* Relaciones:
-  - Uso vs Salud Mental
-  - Uso vs Sueño
-  - Sueño vs Salud Mental
-* Scatter plots con tendencia
-* Análisis por subgrupos
-* Interpretación automática de correlaciones
-* Detección de patrones críticos
-
-### Reglas de interpretación
-
-* |r| > 0.7 → Muy fuerte
-* |r| > 0.5 → Fuerte
-* |r| > 0.3 → Moderada
-* |r| < 0.3 → Débil
-
----
-
-## 4. Model Selection
-
-### Objetivo
-
-Evaluar diferentes modelos analíticos para seleccionar el enfoque más adecuado en la detección de patrones de riesgo y comportamiento digital.
-
-### Modelos evaluados
-
-#### Regresión Lineal
-Objetivo:
-- predecir `Mental_Health_Score`
-
-Variables:
-- Avg_Daily_Usage_Hours
-- Sleep_Hours_Per_Night
-- Age
-
----
-
-#### Árbol de Decisión
-Objetivo:
-- clasificar niveles de riesgo estudiantil
-
-Variables:
-- uso diario
-- sueño
-- salud mental
-
----
-
-#### K-Means Clustering
-Objetivo:
-- segmentar estudiantes según patrones de comportamiento
-
-Variables:
-- uso diario
-- sueño
-- salud mental
-
----
-
-### Métricas de evaluación
-
-#### Regresión Lineal
-* R² Score
-* Mean Squared Error (MSE)
-
-#### Árbol de Decisión
-* Accuracy
-* Precision
-* Recall
-
-#### K-Means
-* Silhouette Score
-
----
-
-### Reglas de selección
-
-El agente debe:
-
-* comparar métricas entre modelos
-* seleccionar el modelo con mejor desempeño
-* priorizar interpretabilidad sobre complejidad
-* evitar sobreajuste (overfitting)
-
-### Resultado esperado
-
-* Modelo seleccionado automáticamente
-* Métricas comparativas
-* Interpretación del rendimiento
-* Relación entre modelo y comportamiento estudiantil
-
----
-
-## 5. Insight Generation
-
-### Objetivo
-
-Transformar resultados estadísticos y métricas de modelos en conclusiones interpretativas y recomendaciones accionables.
-
-### Responsabilidades
-
-* Clasificación de niveles de riesgo
-* Identificación de patrones críticos
-* Priorización de hallazgos
-* Generación automática de conclusiones
-* Recomendaciones basadas en evidencia cuantitativa
-* Síntesis interpretativa de resultados
-
-### Criterios principales
-
-* Uso elevado de redes sociales
-* Privación de sueño
-* Deterioro de salud mental
-* Impacto académico
-* Segmentos de mayor riesgo
-* Resultados obtenidos por modelos analíticos
-
----
-
-# Flujo de Ejecución
-
-El agente debe adaptar el flujo analítico según:
-
-* calidad del dataset
-* presencia de nulos u outliers
-* correlaciones detectadas
-* rendimiento de modelos
-* riesgos identificados
-
-## Flujo principal
+# Flujo General
 
 ```text
-Dataset CSV
+Carga de Dataset
+   ↓
+Validación de Archivo
    ↓
 Data Wrangling Skill
    ↓
@@ -282,6 +165,70 @@ Correlation Analysis Skill
    ↓
 Model Selection Skill
    ↓
+Comparación de Modelos
+   ↓
 Insight Generation Skill
    ↓
-Conclusiones automáticas
+Reporte Final
+```
+
+---
+
+# Reglas Globales
+
+* evitar duplicación de lógica entre skills
+* mantener modularidad
+* registrar transformaciones realizadas
+* priorizar interpretabilidad sobre complejidad
+* documentar métricas relevantes
+* evitar sobreajuste en modelos
+* mantener trazabilidad analítica
+* generar resultados reproducibles
+
+---
+
+# Restricciones
+
+* no asumir variables predefinidas
+* no depender de nombres específicos de columnas
+* adaptar análisis según estructura del dataset
+* detectar automáticamente variables numéricas y categóricas
+* manejar datasets con estructuras heterogéneas
+
+---
+
+# Selección de Modelos
+
+El agente debe evaluar múltiples alternativas cuando el problema lo permita.
+
+Ejemplos:
+
+* Regresión Lineal
+* Regresión Logística
+* Árbol de Decisión
+* Random Forest
+* Gradient Boosting
+
+La selección final debe basarse en:
+
+* métricas de desempeño
+* interpretabilidad
+* complejidad del modelo
+* características del dataset
+
+El modelo seleccionado debe justificarse mediante evidencia cuantitativa.
+
+---
+
+# Resultado Esperado
+
+El sistema debe generar:
+
+* dataset limpio y documentado
+* visualizaciones interpretadas
+* correlaciones justificadas
+* modelos comparados y evaluados
+* decisiones analíticas documentadas
+* conclusiones respaldadas por evidencia
+* recomendaciones accionables
+* reporte final reproducible

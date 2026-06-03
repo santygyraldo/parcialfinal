@@ -1,101 +1,226 @@
-# Análisis Exploratorio de Datos (EDA) — Dataset Impacto Redes Sociales
+# Exploratory Data Analysis (EDA) Skill
 
 ## Objetivo
 
-Explorar distribuciones, patrones y relaciones iniciales dentro del dataset para comprender el comportamiento del uso de redes sociales y su posible impacto sobre el bienestar estudiantil.
+Explorar automáticamente datasets estructurados para identificar patrones, relaciones estadísticas, anomalías, variables relevantes y posibles enfoques de modelado predictivo.
 
-Todo el análisis debe generarse dentro de:
+El análisis debe adaptarse dinámicamente a diferentes tipos de datasets sin depender de nombres específicos de columnas.
 
-`social_impact_analysis.ipynb`
+Todo el análisis debe ejecutarse dentro de:
 
----
-
-# Exploración de Datos
-
-## 1. Distribución de variables
-
-Analizar las principales variables numéricas para identificar:
-
-* distribuciones relevantes
-* asimetrías
-* posibles valores atípicos
-* patrones de comportamiento
-
-Variables principales:
-
-* `Age`
-* `Avg_Daily_Usage_Hours`
-* `Sleep_Hours_Per_Night`
-* `Mental_Health_Score`
+`automated_data_analysis.ipynb`
 
 ---
 
-## 2. Relaciones entre variables
+# Responsabilidades
 
-Explorar relaciones entre:
+El skill debe:
 
-* uso de redes sociales
-* hábitos de sueño
-* salud mental
-
-El agente debe:
-
-* identificar correlaciones relevantes
-* detectar posibles patrones de riesgo
-* priorizar relaciones asociadas al bienestar estudiantil
-
----
-
-## 3. Comparación entre grupos
-
-Analizar diferencias entre grupos utilizando:
-
-* `Gender`
-* `Most_Used_Platform`
-
-El análisis debe identificar:
-
-* variaciones en salud mental
-* diferencias de comportamiento
-* posibles segmentos vulnerables
+* analizar la estructura general del dataset
+* detectar tipos de variables automáticamente
+* identificar patrones estadísticos relevantes
+* detectar anomalías y distribuciones atípicas
+* encontrar relaciones significativas entre variables
+* identificar posibles variables objetivo
+* sugerir variables predictoras relevantes
+* proporcionar contexto analítico para etapas posteriores
 
 ---
 
-## 4. Exploración visual
+# Documentación de Visualizaciones
 
-Utilizar visualizaciones analíticas como:
+Después de cada visualización generada, el sistema debe crear una celda Markdown explicando:
+
+* qué muestra la gráfica
+* patrones observados
+* conclusiones obtenidas
+* cómo aporta a la construcción o selección del modelo predictor
+
+---
+
+# 1. Exploración Estructural
+
+El sistema debe identificar automáticamente:
+
+* número de filas y columnas
+* variables numéricas
+* variables categóricas
+* variables binarias
+* variables ordinales
+* cardinalidad de variables categóricas
+* porcentaje de datos faltantes
+* posibles inconsistencias estructurales
+
+Debe generar un resumen estructural del dataset.
+
+---
+
+# 2. Análisis de Distribuciones
+
+## Variables Numéricas
+
+Calcular automáticamente:
+
+* media
+* mediana
+* desviación estándar
+* mínimo y máximo
+* percentiles
+* asimetría
+* curtosis
+* presencia de outliers
+
+Generar visualizaciones:
+
+* histogramas
+* boxplots
+* gráficos de densidad
+
+---
+
+## Variables Categóricas
+
+Analizar automáticamente:
+
+* frecuencia de categorías
+* distribución porcentual
+* cardinalidad
+* categorías dominantes
+* categorías raras
+
+Generar:
+
+* gráficos de barras
+* tablas resumen
+
+---
+
+# 3. Relaciones entre Variables
+
+El sistema debe detectar automáticamente:
+
+* correlaciones relevantes
+* relaciones lineales
+* relaciones no lineales
+* posibles patrones ocultos
+* redundancia entre variables
+
+Interpretar correlaciones usando:
+
+* `|r| > 0.7` → Muy fuerte
+* `|r| > 0.5` → Fuerte
+* `|r| > 0.3` → Moderada
+* `|r| ≤ 0.3` → Débil
+
+---
+
+# 4. Visualizaciones Exploratorias
+
+Generar automáticamente:
 
 * histogramas
 * heatmaps correlacionales
+* scatter plots
+* pair plots
 * boxplots comparativos
-* scatter plots con tendencia
+* gráficos de tendencia
 
-Las visualizaciones deben facilitar la interpretación de patrones y relaciones relevantes.
-
----
-
-## 5. Interpretación de alertas
-
-Si se detectan:
-
-* uso elevado de redes sociales
-* privación de sueño
-* deterioro de salud mental
-* correlaciones negativas relevantes
-
-El agente debe generar alertas interpretativas y destacar posibles riesgos asociados al bienestar estudiantil.
+Las visualizaciones deben facilitar la identificación de patrones y relaciones relevantes.
 
 ---
 
-## 6. Insights principales
+# 5. Detección de Patrones y Anomalías
 
-Generar entre 4 y 6 insights automáticos basados en los patrones encontrados.
+El sistema debe identificar automáticamente:
+
+* agrupamientos naturales
+* segmentos diferenciados
+* comportamientos atípicos
+* anomalías estadísticas
+* posibles relaciones relevantes para predicción
+
+Si se detectan patrones críticos, generar alertas interpretativas.
+
+---
+
+# 6. Identificación de Variables Relevantes
+
+El sistema debe identificar:
+
+* posibles variables objetivo (target)
+* variables predictoras relevantes
+* variables redundantes
+* variables con alto potencial predictivo
+* variables con baja relevancia analítica
+
+## Criterios de Selección
+
+Priorizar variables según:
+
+* correlación estadística
+* importancia predictiva preliminar
+* variabilidad
+* calidad de datos
+* capacidad explicativa
+
+---
+
+# 7. Recomendación Inicial de Modelos
+
+Con base en la estructura y relaciones detectadas, el sistema debe sugerir posibles enfoques analíticos.
+
+## Modelos de Regresión
+
+Aplicar cuando exista una variable objetivo numérica.
+
+Ejemplos:
+
+* Linear Regression
+* Random Forest Regressor
+
+## Modelos de Clasificación
+
+Aplicar cuando exista una variable objetivo categórica.
+
+Ejemplos:
+
+* Logistic Regression
+* Decision Tree
+* Random Forest Classifier
+
+## Modelos de Clustering
+
+Aplicar cuando no exista una variable objetivo definida.
+
+Ejemplos:
+
+* K-Means
+* DBSCAN
+
+---
+
+# 8. Integración con Otros Skills
+
+El EDA debe proporcionar información para:
+
+* Correlation Analysis Skill
+* Model Selection Skill
+* Insight Generation Skill
+
+Las variables relevantes y patrones detectados deben utilizarse como entrada para las siguientes etapas del análisis.
+
+---
+
+# 9. Generación de Insights
+
+El sistema debe generar automáticamente entre 4 y 6 insights relevantes.
 
 Cada insight debe incluir:
 
-* observación
+* observación detectada
 * evidencia cuantitativa
 * interpretación contextual
+* posible impacto analítico
 
 ---
 
@@ -103,7 +228,11 @@ Cada insight debe incluir:
 
 El análisis debe generar:
 
-* visualizaciones exploratorias
-* relaciones relevantes
+* resumen estructural del dataset
+* visualizaciones exploratorias interpretadas
+* correlaciones relevantes
+* detección de patrones y anomalías
+* variables relevantes para modelado
+* recomendación preliminar de modelos
 * alertas interpretativas
 * insights contextualizados

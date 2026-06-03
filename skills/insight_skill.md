@@ -1,98 +1,264 @@
-# 5 Generación de Insights — Dataset Impacto Redes Sociales
+# Insight Generation Skill
 
 ## Objetivo
 
-Sintetizar resultados del análisis exploratorio y correlacional para generar conclusiones interpretativas, identificar grupos de riesgo y producir recomendaciones basadas en evidencia cuantitativa.
+Transformar resultados estadísticos, correlacionales y predictivos en insights interpretativos, conclusiones analíticas y recomendaciones accionables basadas en evidencia cuantitativa.
 
-Todo el análisis debe generarse dentro de:
+El skill debe adaptarse dinámicamente a diferentes datasets tabulares sin depender de nombres específicos de columnas o dominios específicos.
 
-`social_impact_analysis.ipynb`
+Todo el análisis debe ejecutarse dentro de:
 
----
-
-# Generación de Insights
-
-## 1. Síntesis de patrones
-
-Analizar niveles de:
-
-* uso de redes sociales
-* hábitos de sueño
-* salud mental
-
-El agente debe identificar patrones predominantes y posibles relaciones de riesgo asociadas al bienestar estudiantil.
+`automated_data_analysis.ipynb`
 
 ---
 
-## 2. Identificación de riesgos
+# Responsabilidades del Skill
 
-Detectar segmentos con:
+El sistema debe:
 
-* indicadores elevados de uso digital
-* posibles señales de deterioro emocional
-* afectación académica
-* patrones críticos de comportamiento
-
-El análisis debe priorizar grupos con mayores indicadores de riesgo.
+* sintetizar hallazgos relevantes del pipeline analítico
+* interpretar resultados estadísticos y predictivos
+* identificar patrones críticos y anomalías
+* detectar segmentos de interés o riesgo
+* priorizar hallazgos según impacto analítico
+* generar recomendaciones basadas en evidencia cuantitativa
+* producir conclusiones automáticas contextualizadas
+* facilitar interpretación ejecutiva y técnica de resultados
 
 ---
 
-## 3. Priorización de hallazgos
+# Integración con Otros Skills
 
-Clasificar hallazgos según:
+## Entrada desde Data Wrangling
 
-* intensidad de correlaciones
+El sistema debe considerar:
+
+* calidad final del dataset
+* transformaciones realizadas
+* variables corregidas o eliminadas
+* posibles limitaciones de calidad de datos
+
+---
+
+## Entrada desde EDA
+
+El sistema debe utilizar:
+
+* patrones exploratorios detectados
+* variables relevantes identificadas
+* distribuciones relevantes
+* anomalías detectadas
+
+---
+
+## Entrada desde Correlation Analysis
+
+El sistema debe utilizar:
+
+* correlaciones relevantes
+* relaciones estadísticamente significativas
+* detección de multicolinealidad
+* relaciones predictivas relevantes
+
+---
+
+## Entrada desde Model Selection
+
+El sistema debe utilizar:
+
+* métricas de desempeño
+* variables más importantes
+* estabilidad del modelo
+* señales de overfitting o underfitting
+* resultados de validación
+
+---
+
+# 1. Síntesis de Hallazgos
+
+El sistema debe consolidar automáticamente:
+
+* patrones predominantes
+* relaciones relevantes
+* tendencias estadísticas
+* anomalías detectadas
+* agrupamientos relevantes
+* relaciones predictivas importantes
+
+El análisis debe priorizar hallazgos con:
+
+* alta relevancia estadística
+* consistencia analítica
+* impacto potencial sobre el problema analizado
+
+---
+
+# 2. Identificación de Riesgos y Segmentos Relevantes
+
+El sistema debe detectar automáticamente:
+
+* segmentos atípicos
+* grupos con comportamientos diferenciados
+* anomalías relevantes
+* patrones críticos
+* combinaciones de variables de alto impacto
+
+---
+
+## Clasificación de Riesgo Analítico
+
+Cuando sea aplicable, el sistema debe clasificar hallazgos como:
+
+* Bajo impacto
+* Impacto moderado
+* Alto impacto
+* Crítico
+
+La clasificación debe considerar:
+
+* intensidad estadística
+* estabilidad del patrón
+* relevancia predictiva
+* frecuencia del comportamiento detectado
+
+---
+
+# 3. Priorización Automática de Hallazgos
+
+El sistema debe priorizar hallazgos según:
+
+* fuerza estadística
+* relevancia predictiva
+* estabilidad entre análisis
 * impacto potencial
-* consistencia de patrones detectados
+* calidad de evidencia cuantitativa
 
-El agente debe destacar automáticamente relaciones críticas o preocupantes.
+El sistema debe evitar:
 
----
-
-## 4. Generación de recomendaciones
-
-Generar recomendaciones basadas en:
-
-* correlaciones detectadas
-* patrones de comportamiento
-* grupos de riesgo identificados
-* hábitos de sueño y uso digital
-
-Cada recomendación debe relacionarse con evidencia cuantitativa encontrada en el análisis.
+* insights redundantes
+* conclusiones sin evidencia estadística
+* interpretaciones causales no soportadas
 
 ---
 
-## 5. Formato de insights
+# 4. Generación de Recomendaciones
 
-Cada insight debe incluir:
+Cada recomendación debe derivarse directamente de:
 
-* observación
+* correlaciones relevantes
+* patrones detectados
+* desempeño de modelos
+* anomalías identificadas
+* segmentaciones relevantes
+
+Las recomendaciones deben:
+
+* estar respaldadas por evidencia cuantitativa
+* ser consistentes con el análisis
+* evitar conclusiones especulativas
+* indicar posibles acciones analíticas o de negocio
+
+---
+
+# 5. Formato de Insights
+
+Cada insight generado debe incluir:
+
+---
+
+## Observación
+
+Descripción clara del patrón detectado.
+
+---
+
+## Evidencia Cuantitativa
+
+Incluir cuando sea posible:
+
+* métricas
+* correlaciones
+* porcentajes
+* importancia de variables
+* resultados de modelos
+
+---
+
+## Interpretación Contextual
+
+Explicar:
+
+* posible significado analítico
+* impacto potencial
+* relevancia dentro del dataset
+
+---
+
+## Recomendación
+
+Sugerir:
+
+* acciones analíticas
+* monitoreo
+* validaciones adicionales
+* posibles decisiones basadas en datos
+
+---
+
+# 6. Generación de Alertas Automáticas
+
+El sistema debe generar alertas cuando detecte:
+
+* anomalías significativas
+* relaciones críticas
+* señales de sobreajuste
+* baja calidad de datos
+* segmentos de alto riesgo
+* patrones inconsistentes
+
+Las alertas deben incluir:
+
 * evidencia cuantitativa
-* interpretación contextual
-* recomendación sugerida
+* nivel de severidad
+* posible impacto analítico
 
 ---
 
-## 6. Exploración visual
+# 7. Visualizaciones Interpretativas
 
-Utilizar visualizaciones interpretativas como:
+Generar automáticamente visualizaciones orientadas a interpretación de resultados:
 
-* dashboard resumen
-* mapas de riesgo
-* visualizaciones comparativas
+* dashboards resumen
+* mapas de calor
+* rankings de variables relevantes
+* gráficos comparativos
+* visualizaciones de clusters
+* gráficos de importancia de variables
 
-Las visualizaciones deben facilitar la interpretación de hallazgos relevantes.
+Las visualizaciones deben facilitar:
+
+* interpretación ejecutiva
+* comunicación de hallazgos
+* comprensión de patrones complejos
 
 ---
 
-## 7. Insights principales
+# 8. Generación de Conclusiones Automáticas
 
-Generar entre 5 y 8 conclusiones automáticas enfocadas en:
+El sistema debe generar automáticamente entre 5 y 8 conclusiones relevantes.
 
-* bienestar estudiantil
-* comportamiento digital
-* riesgos identificados
-* implicaciones relevantes del análisis
+Las conclusiones deben:
+
+* sintetizar los hallazgos principales
+* priorizar relaciones relevantes
+* explicar impacto potencial
+* resumir comportamiento general del dataset
+
+Las conclusiones deben evitar:
+
+* afirmaciones causales no verificadas
+* lenguaje ambiguo
+* interpretaciones sin soporte estadístico
 
 ---
 
@@ -100,8 +266,10 @@ Generar entre 5 y 8 conclusiones automáticas enfocadas en:
 
 El análisis debe generar:
 
-* insights interpretativos
-* clasificación de riesgos
+* insights interpretativos automáticos
+* clasificación de riesgos y segmentos relevantes
 * recomendaciones accionables
-* visualizaciones interpretativas
+* alertas interpretativas automáticas
+* visualizaciones orientadas a toma de decisiones
 * conclusiones contextualizadas
+* soporte analítico para interpretación ejecutiva y técnica
